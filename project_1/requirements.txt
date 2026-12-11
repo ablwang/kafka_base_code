@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+python-multipart
+google-cloud-storage
+kafka-python
+psycopg[binary]

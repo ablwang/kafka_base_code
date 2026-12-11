@@ -1,0 +1,8 @@
+**/.venv/
+**/__pycache__/
+**/processed_files.json
+**/producer_state.json
+**/*.py[cod]
+.DS_Store
+.env
+*.json
