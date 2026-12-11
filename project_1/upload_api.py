@@ -23,7 +23,7 @@ async def upload_csv(file: UploadFile = File(...)) -> dict[str, str]:
         client = storage.Client()
         bucket = client.bucket(BUCKET_NAME)
         blob = bucket.blob(object_name)
-        blob.upload_from_file(file.file, content_type="text/csv")
+        blob.upload_from_file(file.file, content_type="text/csv") # writing file into GCS
     except Exception as error:
         raise HTTPException(status_code=500, detail=f"GCS upload failed: {error}") from error
     finally:

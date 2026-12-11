@@ -42,3 +42,8 @@ DROP TRIGGER IF EXISTS employees_cdc_trigger ON employees;
 CREATE TRIGGER employees_cdc_trigger
 AFTER INSERT OR UPDATE OR DELETE ON employees
 FOR EACH ROW EXECUTE FUNCTION capture_employee_change();
+
+--- one trigger is tracking for 3 operations, function is using TG_OP to check which operation it is:
+--- insert: new
+--- update: updated new
+--- delete: record old before delete
